@@ -1,5 +1,5 @@
 {% set name = "helios" %}
-{% set version = "3.0.0a2" %}
+{% set version = "3.0.0a3" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 source:
   fn: helios-{{ version }}.tar.gz
   url: https://github.com/3dgeo-heidelberg/helios/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: c6498974e183ce0ee81acb45da2ba605b3d29b212307ec1673463e4f0481da54
+  sha256: a1b9df76bc87079b6b8955eb291ee9fe06301198e64c83a861b4e197c7836753
 
 build:
   entry_points:
