@@ -47,23 +47,32 @@ requirements:
     - tinyxml2
     - zlib
   run:
-    - backports.strenum
+    - python
+    - annotated-types
+    - backports.strenum        # [py<311]
     - click
     - click-option-group
     - clickqt-utils
-    - importlib_resources
+    - doiggie
+    - doiggie-repositories
+    - importlib-resources
     - jsonschema
     - laspy
+    - lazrs-python
     - lastools >=2.0.4
     - libgdal
     - matplotlib-base
+    - numpy
     - numpydantic
     - pint
-    - pydantic
+    - pooch
+    - pydantic >=2
+    - pydantic-core
     - pygments
-    - python
     - pyyaml
     - tqdm
+    - trame <3
+    - typing-extensions
     - vedo
     - xmlschema
 
