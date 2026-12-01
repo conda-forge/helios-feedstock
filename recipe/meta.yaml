@@ -71,9 +71,10 @@ requirements:
     - pygments
     - pyyaml
     - tqdm
-    - trame <3
+    - trame
     - typing-extensions
     - vedo
+    - rich
     - xmlschema
 
 test:
