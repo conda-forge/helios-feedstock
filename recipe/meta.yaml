@@ -35,7 +35,8 @@ requirements:
     - armadillo
     - cereal
     - glm <1.0
-    - lastools
+    # Upper bound needed: old date-versioned builds (e.g. 20171231) sort above 2.x.
+    - lastools >=2.0.4,<3
     - libblas
     - liblapack
     - libboost-devel
@@ -60,7 +61,7 @@ requirements:
     - jsonschema
     - laspy
     - lazrs-python
-    - lastools >=2.0.4
+    - lastools >=2.0.4,<3
     - libgdal
     - matplotlib-base
     - numpy
