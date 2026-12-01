@@ -15,7 +15,7 @@ build:
   # NB: The -D_LIBCPP_DISABLE_AVAILABILITY flag originates from https://conda-forge.org/docs/maintainer/knowledge_base/#newer-c-features-with-old-sdk
   #     It will become obsolete once the conda infrastructure upgrades to 10.15 MacOS SDK.
   script: 
-    - - sed -i 's/"trame<3"/"trame"/' pyproject.toml
+    - sed -i 's/"trame<3"/"trame"/' pyproject.toml
     - {{ PYTHON }} -m pip install . --no-deps --config-settings=cmake.define.BUILD_TESTING="OFF" --config-settings=cmake.define.CMAKE_CXX_FLAGS="-D_LIBCPP_DISABLE_AVAILABILITY" -vv
   script_env:
     # GitHub provided tarballs do not contain the metadata required by setuptools_scm.
