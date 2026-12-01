@@ -1,5 +1,5 @@
 {% set name = "helios" %}
-{% set version = "3.0.0a2" %}
+{% set version = "3.0.0a3" %}
 
 package:
   name: {{ name|lower }}
@@ -8,14 +8,15 @@ package:
 source:
   fn: helios-{{ version }}.tar.gz
   url: https://github.com/3dgeo-heidelberg/helios/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: c6498974e183ce0ee81acb45da2ba605b3d29b212307ec1673463e4f0481da54
-
+  sha256: a1b9df76bc87079b6b8955eb291ee9fe06301198e64c83a861b4e197c7836753
 build:
   entry_points:
     - helios = helios.__main__:cli
   # NB: The -D_LIBCPP_DISABLE_AVAILABILITY flag originates from https://conda-forge.org/docs/maintainer/knowledge_base/#newer-c-features-with-old-sdk
   #     It will become obsolete once the conda infrastructure upgrades to 10.15 MacOS SDK.
-  script: {{ PYTHON }} -m pip install . --no-deps --config-settings=cmake.define.BUILD_TESTING="OFF" --config-settings=cmake.define.CMAKE_CXX_FLAGS="-D_LIBCPP_DISABLE_AVAILABILITY" -vv
+  script: 
+    - {{ PYTHON }} -c "import pathlib; p=pathlib.Path('pyproject.toml'); p.write_text(p.read_text().replace('trame<3', 'trame'))"
+    - {{ PYTHON }} -m pip install . --no-deps --config-settings=cmake.define.BUILD_TESTING="OFF" --config-settings=cmake.define.CMAKE_CXX_FLAGS="-D_LIBCPP_DISABLE_AVAILABILITY" -vv
   script_env:
     # GitHub provided tarballs do not contain the metadata required by setuptools_scm.
     # We therefore manually inject the (known) version number into the build environment.
@@ -34,7 +35,8 @@ requirements:
     - armadillo
     - cereal
     - glm <1.0
-    - lastools
+    # Upper bound needed: old date-versioned builds (e.g. 20171231) sort above 2.x.
+    - lastools >=2.0.4,<3
     - libblas
     - liblapack
     - libboost-devel
@@ -47,24 +49,34 @@ requirements:
     - tinyxml2
     - zlib
   run:
-    - backports.strenum
+    - python
+    - annotated-types
+    - backports.strenum        # [py<311]
     - click
     - click-option-group
     - clickqt-utils
-    - importlib_resources
+    - doiggie
+    - doiggie-repositories
+    - importlib-resources
     - jsonschema
     - laspy
-    - lastools >=2.0.4
+    - lazrs-python
+    - lastools >=2.0.4,<3
     - libgdal
     - matplotlib-base
+    - numpy
     - numpydantic
     - pint
-    - pydantic
+    - pooch
+    - pydantic >=2
+    - pydantic-core
     - pygments
-    - python
     - pyyaml
     - tqdm
+    - trame
+    - typing-extensions
     - vedo
+    - rich
     - xmlschema
 
 test:
