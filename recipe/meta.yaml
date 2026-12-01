@@ -9,7 +9,8 @@ source:
   fn: helios-{{ version }}.tar.gz
   url: https://github.com/3dgeo-heidelberg/helios/archive/refs/tags/v{{ version }}.tar.gz
   sha256: a1b9df76bc87079b6b8955eb291ee9fe06301198e64c83a861b4e197c7836753
-
+  patches:
+    - patches/unpin-trame.patch
 build:
   entry_points:
     - helios = helios.__main__:cli
